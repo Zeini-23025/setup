@@ -1,3 +1,5 @@
+
+
 # 🚀 Linux Dev Environment Setup
 
 This repository contains three opinionated Bash installers to bootstrap a developer workstation on popular Linux distributions:
@@ -136,7 +138,7 @@ Important: run these as a user with sudo privileges. The scripts call `sudo` for
 - Preferably run on a non-production machine (VM recommended for first run)
 - For Arch: `git` available (used to clone `yay`)
 - For Debian/Ubuntu: ability to run NodeSource installer if Node.js is desired
-- For Fedora/RHEL: may need to enable EPEL/RPM Fusion for some packages (Steam, etc.)
+- For Fedora/RHEL: RPM Fusion is enabled automatically by the script.
 
 ---
 
