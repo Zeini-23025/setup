@@ -70,12 +70,17 @@ bash ./ubuntu.sh
 ## 🧭 سلوك كل سكربت (ماذا تتوقع)
 
 ### `setup.sh` (Arch / Manjaro)
-- تحديث النظام عبر `pacman` (`sudo pacman -Syu`).
-- تثبيت الحزم الأساسية وأدوات التطوير وتهيئة AUR عبر `yay` إذا لم يكن موجوداً.
-- تثبيت: gcc, make, cmake, php, composer, python, jdk-openjdk, nodejs, npm, mariadb, docker, docker-compose.
-- تثبيت تطبيقات سطح المكتب من AUR (مثل visual-studio-code-bin، postman-bin، steam).
+- شغّله بعد `archinstall` بحساب مستخدم عادي (وليس root). السكربت لا يثبّت سطح مكتب: اختره في `archinstall` (مثل KDE Plasma).
+- تفعيل مستودع `multilib` (مطلوب لـ Steam) وتحديث النظام (`sudo pacman -Syu`).
+- تثبيت الحزم الأساسية والخطوط، ومنها `fastfetch` و`github-cli` و`openssh` و`cava`.
+- اكتشاف المعالج وبطاقة الرسوميات وتثبيت التعريفات المناسبة (Intel، AMD، NVIDIA GTX 16xx/RTX أو أحدث) مع البلوتوث وملفات الطاقة. على Manjaro استخدم `mhwd` لتعريفات الرسوميات.
+- تثبيت `yay` إذا لم يكن موجوداً.
+- تثبيت: gcc, make, cmake, php, composer, python, uv, jdk-openjdk, nodejs, npm, mariadb, docker, docker-compose, docker-buildx.
+- تثبيت Firefox و Steam من المستودعات الرسمية.
+- تثبيت visual-studio-code-bin و postman-bin و pipes.sh من AUR، ويطلب `yay` التأكيد لتتمكن من مراجعة كل PKGBUILD.
 - إعداد Zsh و Oh My Zsh وتعديل `~/.zshrc` لتفعيل سمات وإضافات.
 - تفعيل خدمة Docker وإضافة المستخدم إلى مجموعة `docker`.
+- تنظيف ذاكرة pacman المؤقتة مع الاحتفاظ بآخر 3 إصدارات من كل حزمة.
 
 ### `ubuntu.sh` (Ubuntu / Debian)
 - تحديث الحزم: `sudo apt update && sudo apt upgrade -y`.
@@ -95,7 +100,7 @@ bash ./ubuntu.sh
 
 | الفئة | أمثلة من الحزم |
 |---|---|
-| الأساسيات | git، curl، wget، unzip، zip، htop، neofetch، vim، nano |
+| الأساسيات | git، curl، wget، unzip، zip، htop، fastfetch (Arch) / neofetch (Ubuntu/Fedora)، vim، nano |
 | أدوات البناء | gcc، g++، make، cmake، base-devel (Arch)، Development Tools (Fedora) |
 | اللغات | python3 (+pip، venv)، nodejs + npm، openjdk / jdk |
 | بيئة PHP | php، composer |

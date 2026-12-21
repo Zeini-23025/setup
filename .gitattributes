@@ -1,0 +1,2 @@
+# Les scripts doivent garder des fins de ligne LF, même sous Windows
+*.sh text eol=lf

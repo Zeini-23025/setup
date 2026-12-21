@@ -70,14 +70,18 @@ Important: run these as a user with sudo privileges. The scripts call `sudo` for
 ## 🧭 Exact behavior per-script (what to expect)
 
 ### setup.sh (Arch / Manjaro)
-- Uses `pacman` to update: `sudo pacman -Syu`
-- Installs essentials: `git`, `curl`, `wget`, `unzip`, `zip`, `htop`, `neofetch`, `fastfetch`, `base-devel`, `vim`, `nano`, etc.
-- Installs `yay` (AUR helper) if not present (clones `aur.archlinux.org/yay.git` and runs `makepkg -si`)
-- Installs dev tools: `gcc`, `make`, `cmake`, `php`, `composer`, `python`, `jdk-openjdk`, `nodejs`, `npm`, `mariadb`, `docker`, `docker-compose`
-- Installs desktop apps via AUR (e.g., `visual-studio-code-bin`, `postman-bin`, `steam`, etc.)
-- Sets up Zsh + Oh My Zsh, configures `ZSH_THEME="bira"` and common plugins
+- Run it after `archinstall`, as your normal user (not root). It does not install a desktop: choose one in `archinstall` (e.g. the KDE Plasma profile)
+- Enables the `multilib` repository (needed by Steam) and updates the system: `sudo pacman -Syu`
+- Installs essentials: `git`, `curl`, `wget`, `unzip`, `zip`, `htop`, `fastfetch`, `base-devel`, `vim`, `nano`, `openssh`, `github-cli`, `cava`, Noto fonts, JetBrains Mono Nerd Font, etc.
+- Detects the CPU and GPU and installs matching drivers (Intel, AMD, NVIDIA GTX 16xx/RTX or newer), plus audio firmware, Bluetooth and power profiles. On Manjaro, use `mhwd` for graphics drivers
+- Installs `yay` (AUR helper) if not present
+- Installs dev tools: `gcc`, `make`, `cmake`, `php`, `composer`, `python`, `uv`, `jdk-openjdk`, `nodejs`, `npm`, `mariadb`, `docker`, `docker-compose`, `docker-buildx`
+- Installs Firefox and Steam from the official repositories
+- Installs `visual-studio-code-bin`, `postman-bin` and `pipes.sh` from the AUR. `yay` asks for confirmation so you can review each PKGBUILD
+- Sets up Zsh + Oh My Zsh, configures `ZSH_THEME="bira"`, common plugins, autosuggestions and syntax highlighting
 - Enables + starts Docker, adds current user to `docker` group
-- Runs cleanup (AUR and pacman caches)
+- Cleans the pacman cache, keeping the last 3 versions of each package
+- Can be run again safely: installed packages are skipped
 
 ### ubuntu.sh (Ubuntu / Debian)
 - Runs `sudo apt update && sudo apt upgrade -y`
@@ -116,7 +120,7 @@ Important: run these as a user with sudo privileges. The scripts call `sudo` for
 
 | Category | Common packages (examples) |
 |---|---|
-| Essentials | git, curl, wget, unzip, zip, htop, neofetch, vim, nano, sl, lolcat |
+| Essentials | git, curl, wget, unzip, zip, htop, fastfetch (Arch) / neofetch (Ubuntu/Fedora), vim, nano, sl, lolcat |
 | Build / Dev tools | gcc, g++, make, cmake, base-devel (Arch), Development Tools (Fedora) |
 | Languages | python3 (+pip, venv), nodejs + npm, openjdk / jdk |
 | PHP ecosystem | php, php-cli, composer (and some PHP extensions) |
